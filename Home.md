@@ -2,7 +2,7 @@
 
 Apache Helix is a generic cluster management framework used for the automatic management of partitioned, replicated and distributed resources hosted on a cluster of nodes. Helix automates reassignment of resources in the face of node failure and recovery, cluster expansion, and reconfiguration.
 
-== What Is Cluster Management?
+## What Is Cluster Management?
 To understand Helix, you first need to understand cluster management. A distributed system typically runs on multiple nodes for the following reasons:
 
 * scalability
@@ -15,7 +15,7 @@ scheduling of maintainence tasks, such as backups, garbage collection, file cons
 repartitioning of data or resources across the cluster informing dependent systems of changes so they can react appropriately to cluster changes throttling system tasks and changes
 While it is possible to integrate these functions into the distributed system, it complicates the code. Helix has abstracted common cluster management tasks, enabling the system builder to model the desired behavior with a declarative state model, and let Helix manage the coordination. The result is less new code to write, and a robust, highly operable system.
 
-== What does Helix provide?
+## What does Helix provide?
 * Automatic assignment of resources and partitions to nodes
 * Node failure detection and recovery
 * Dynamic addition of resources
@@ -24,7 +24,7 @@ While it is possible to integrate these functions into the distributed system, i
 * Automatic load balancing and throttling of transitions
 * Optional pluggable rebalancing for user-defined assignment of resources and partitions
 
-== Why Helix?
+## Why Helix?
 Modeling a distributed system as a state machine with constraints on states and transitions has the following benefits:
 
 * Separates cluster management from the core functionality of the system.
