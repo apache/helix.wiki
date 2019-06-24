@@ -11,4 +11,4 @@ Before you submit a pull request from your forked repo, check that it meets thes
 # Every pull request must conform to the following template:
 [Pull request template](https://github.com/apache/helix/wiki/Pull-Request-Template)
 
-Tip: Put an "x" between brackets so check the box in the markdown (e.g. [ ] -> [x])
+Tip: Put an "x" between brackets to mark the box checked in the markdown (e.g. [ ] -> [x])
