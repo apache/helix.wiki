@@ -4,6 +4,6 @@
 
 2. After addressing concerns and comments, you need at least one approval from Helix contributors.
 
-3. Author should confirm whether the code is ready for checkin. If it is ready, please mark the PR with label **ReadyToMerge**
+3. Author should confirm whether the code is ready for checkin. If it is ready, please leave a comment on the PR stating "The PR is ready to merge, xxx approved the PR"
 
-4. Helix PMCs/Commiters will merge the **approved** PRs with label **ReadyToMerge** and without **any pending comments**.
+4. Helix PMCs/Commiters will merge the **approved** PRs with confirmed comments and without **any pending comments**.
