@@ -1,5 +1,5 @@
-## tl;dr
-Copy and paste the following markdown for your Pull Request:
+# tl;dr
+Copy the following markdown and paste it into your Pull Request's description. Note that the box could be checked by putting an "x" between brackets (e.g. [x]).
 ```
 ### Issues
 
@@ -44,7 +44,9 @@ Copy and paste the following markdown for your Pull Request:
 - [ ] My diff has been formatted using helix-style.xml
 ```
 
-## The following is the Pull Request description template every Pull Request should follow. This serves as a reminder for commit quality as well as clear acknowledgement from the contributors.
+# Pull Request Title and Description Template
+
+The following is the Pull Request description template every Pull Request should follow. This serves as a reminder for commit quality as well as clear acknowledgement from the contributors.
 
 ### Issues
 
