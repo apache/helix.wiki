@@ -1,6 +1,5 @@
-<aside class="notice">
-You must replace `meowmeowmeow` with your personal API key.
-</aside>
+| WARNING: be careful to baz the quux before initializing the retro encabulator! |
+| --- |
 
 # Apache Helix
 
