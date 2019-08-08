@@ -1,3 +1,7 @@
+<aside class="notice">
+You must replace `meowmeowmeow` with your personal API key.
+</aside>
+
 # Apache Helix
 
 Apache Helix is a generic cluster management framework used for the automatic management of partitioned, replicated and distributed resources hosted on a cluster of nodes. Helix automates reassignment of resources in the face of node failure and recovery, cluster expansion, and reconfiguration.
