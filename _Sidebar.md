@@ -1,16 +1,16 @@
-### Overview
+## Overview
  [Apache Helix Official Page](https://helix.apache.org/)	
 
-### Resources for Contributors
+## Resources for Contributors
  [Pull Request Guidelines](https://github.com/apache/helix/wiki/Pull-Request-Guidelines)	
 
  [Pull Request Description Template](https://github.com/apache/helix/wiki/Pull-Request-Description-Template)	
 
  [Pull Request Merge Steps](https://github.com/apache/helix/wiki/Pull-Request-Merge-Steps)	
 
-### Design Documents
+## Design Documents
 
-#### Weight-aware Globally Evenly-distributed Rebalancer	
+### Weight-aware Globally Evenly-distributed Rebalancer	
  [Weight-aware Globally Evenly-distributed Rebalancer](https://github.com/apache/helix/wiki/Weight-aware-Globally-Evenly-distributed-Rebalancer)	
 
  [Cluster Change Detector](a)	
