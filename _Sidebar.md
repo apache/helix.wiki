@@ -1,7 +1,7 @@
 # Overview
  [Apache Helix Official Page](https://helix.apache.org/)	
 
-# Resources for Contributors (Must Read)
+# Resources for Contributors (MUST READ)
  [Pull Request Guidelines](https://github.com/apache/helix/wiki/Pull-Request-Guidelines)	
 
  [Pull Request Description Template](https://github.com/apache/helix/wiki/Pull-Request-Description-Template)	
