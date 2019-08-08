@@ -1,4 +1,4 @@
-| WARNING: be careful to baz the quux before initializing the retro encabulator! |
+| Want to contribute?: Please read the "Resources for Contributors" on the right sidebar and follow the guidelines closely! |
 | --- |
 
 # Apache Helix
