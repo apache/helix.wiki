@@ -15,7 +15,7 @@
 
  [Cluster Change Detector](a)	
 
- [Assignment Metadata DataAccessor](Pooling-tests)	
+ [DataAccessor for Assignment Metadata](Pooling-tests)	
 
 
   
