@@ -10,7 +10,7 @@
 
 ## Design Documents
 
-### Weight-aware Globally Evenly-distributed Rebalancer	
+#### Weight-aware Globally Evenly-distributed Rebalancer	
  [Weight-aware Globally Evenly-distributed Rebalancer](https://github.com/apache/helix/wiki/Weight-aware-Globally-Evenly-distributed-Rebalancer)	
 
  [Cluster Change Detector](a)	
