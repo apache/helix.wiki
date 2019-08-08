@@ -1,5 +1,4 @@
-| Want to contribute?
-Please read the "Resources for Contributors" on the right sidebar and follow the guidelines closely! |
+| Want to contribute? Please read the "Resources for Contributors" on the right sidebar and follow the guidelines closely! |
 | --- |
 
 # Apache Helix
