@@ -9,6 +9,6 @@ Before you submit a pull request from your forked repo, check that it meets thes
 * If the pull request adds functionality, please add a corresponding wiki page detailing the motivation and use of the feature.
 
 # Every pull request must conform to the following template:
-[Pull request template](https://github.com/apache/helix/wiki/Pull-Request-Template)
+[Pull request template](https://github.com/apache/helix/wiki/Pull-Request-Description-Template)
 
 Tip: Put an "x" between brackets to mark the box checked in the markdown (e.g. [ ] -> [x])
