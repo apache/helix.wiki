@@ -1,4 +1,4 @@
-| This is an initial draft: the actual implementation may differ from what's outlined in this document. |
+| Note: the actual implementation may differ from what's outlined in this document. |
 | --- |
 
 # Overview
