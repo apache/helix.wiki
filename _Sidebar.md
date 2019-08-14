@@ -13,7 +13,7 @@
 #### Weight-aware Globally Evenly-distributed Rebalancer	
  [Weight-aware Globally Evenly-distributed Rebalancer](https://github.com/apache/helix/wiki/Weight-aware-Globally-Evenly-distributed-Rebalancer)	
 
- [Cluster Change Detector](a)	
+ [Cluster Change Detector](https://github.com/apache/helix/wiki/Cluster-Change-Detector-for-Helix-Rebalaner)	
 
  [DataAccessor for Assignment Metadata](Pooling-tests)	
 
