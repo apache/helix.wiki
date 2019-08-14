@@ -1,3 +1,6 @@
+| This is an initial draft: the actual implementation may differ from what's outlined in this document. |
+| --- |
+
 # Overview
 This document outlines the design and details implementation of the cluster change detector for Helix rebalancers.
 # Introduction
