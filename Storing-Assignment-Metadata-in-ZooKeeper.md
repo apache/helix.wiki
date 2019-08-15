@@ -60,20 +60,20 @@ The actual serialization protocol will be chosen at implementation time. However
 #### Compression
 When it comes to compression, zlib and bz2 seem to be leading compression schemes. Both zlib (GZip) and bz2 are supported in Java either natively or by using an open-source library. Either works, but we note here that Helix already has GZip support (GZipCompressionUtil is available in the codebase).
 
-###Strategy for efficient ZooKeeper Reads and Writes
+### Strategy for efficient ZooKeeper Reads and Writes
 Let us reiterate the requirements discussed in the Problem Statement section:
 
 A single ZNode size should be capped at 50-100KB to avoid unwarranted latency spikes
 This is because ZooKeeper tries to replicate every write using its consensus-based replication protocol called Zab. This requirement lends us to the following approach.
 
-####Bucketing the payload into N-KB ZNode Buckets
+#### Bucketing the payload into N-KB ZNode Buckets
 
 This idea has been explored before in Helix in the name of "bucketizing". However, it is no longer in use because read and write failures could leave the Helix Controller in a bad state. Setting the upper limit for the ZNode bucket size as 50KB, we have a tradeoff between the two goals: the number of writes and the size of each ZNode. At implementation time, a quick experiment will be done to find the largest bucket size that does not hurt the RW performance.
 
-####Alternative Design: Per-resource or Per-partition ZNodes
+#### Alternative Design: Per-resource or Per-partition ZNodes
 Alternatively, instead of defining a static bucket size, we could break up the assignment metadata into each ZNode representing either a resource or a partition. The advantage of this strategy is that it is easier to come up with a partial update scheme where only affected resource and partitions are updated, reducing the required amount of data sent over the wire. The drawback for this strategy is that this does not scale with the size of a single resource or a partition. In other words, if there were a god-resource with an excessive amount of partitions, this approach may fail.
 
-###Support for Transactions in Helix
+### Support for Transactions in Helix
 ZooKeeper began its support for multi() API that is the foundation for transactions in ZooKeeper. Since the previous section requires that a series of reads or writes be performed successfully in an atomic manner, we will use ZooKeeper's multi() to enable transactions for such reads and writes. For ease of use and to minimize confusion, the transaction APIs will look like a filesystem APIs. The following are the example read and write APIs:
 
 The APIs listed here are loosely defined; that is, they are subject to change during implementation.
@@ -93,13 +93,13 @@ Q: Why don't you just use ZooKeeper's Transaction class?
 
 A: This was actually the plan, but ZooKeeper PMC/API documentation has it that the total data size in a single multi() call cannot exceed the default size limit (1MB) even though you might be writing to multiple ZNodes. This means that we need to build an abstraction layer using multi() to enable reads and writes for large data as discussed above.
 
-###Reads and Writes
-####Asynchronous Read and Writes with Callbacks
+#### Reads and Writes
+##### Asynchronous Read and Writes with Callbacks
 The actual write underneath the API calls will happen by way of asynchronous reads and writes. ZooKeeper provides these APIs, and failure scenarios will be dealt with by using callbacks to retry failed reads and writes.
 
-####Alternative Design: Chained multi() reads and writes
+##### Alternative Design: Chained multi() reads and writes
 
 Since we cannot fit in all writes in a single multi() call, another approach is to chain multiple multi() calls in series. The advantage of this design is that we would know exactly which read/write failed, and it would be easy to deal with failures. The disadvantage of this design is that reads or writes do not happen in parallel, so the performance might be inferior to submitting all reads and writes at once using the asynchronous APIs.
 
-####(Optional) Managing Historical Metadata
+##### (Optional) Managing Historical Metadata
 We may need to consider persisting some historical metadata for debugging purposes. This requires deleting old metadata and updating another ZNode that keeps track of, for example, a sliding window of event ID-based metadata pair. multi() is useful in that delete operations and simple writes could be bundled into a transaction. This idea will be explored at implementation time.
