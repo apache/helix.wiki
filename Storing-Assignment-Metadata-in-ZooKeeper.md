@@ -93,11 +93,11 @@ Q: Why don't you just use ZooKeeper's Transaction class?
 
 A: This was actually the plan, but ZooKeeper PMC/API documentation has it that the total data size in a single multi() call cannot exceed the default size limit (1MB) even though you might be writing to multiple ZNodes. This means that we need to build an abstraction layer using multi() to enable reads and writes for large data as discussed above.
 
-####Reads and Writes
-#####Asynchronous Read and Writes with Callbacks
+###Reads and Writes
+####Asynchronous Read and Writes with Callbacks
 The actual write underneath the API calls will happen by way of asynchronous reads and writes. ZooKeeper provides these APIs, and failure scenarios will be dealt with by using callbacks to retry failed reads and writes.
 
-#####Alternative Design: Chained multi() reads and writes
+####Alternative Design: Chained multi() reads and writes
 
 Since we cannot fit in all writes in a single multi() call, another approach is to chain multiple multi() calls in series. The advantage of this design is that we would know exactly which read/write failed, and it would be easy to deal with failures. The disadvantage of this design is that reads or writes do not happen in parallel, so the performance might be inferior to submitting all reads and writes at once using the asynchronous APIs.
 
