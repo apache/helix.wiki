@@ -15,7 +15,7 @@
 
  [Cluster Change Detector](https://github.com/apache/helix/wiki/Cluster-Change-Detector-for-Helix-Rebalancer)	
 
- [DataAccessor for Assignment Metadata](Pooling-tests)	
+ [DataAccessor for Assignment Metadata](https://github.com/apache/helix/wiki/Storing-Assignment-Metadata-in-ZooKeeper)	
 
 
   
