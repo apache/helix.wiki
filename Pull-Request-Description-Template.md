@@ -3,9 +3,9 @@ Copy the following markdown and paste it into your Pull Request's description. N
 ```
 ### Issues
 
-- [ ] My PR addresses the following Helix issues and references them in the PR title:
+- [ ] My PR addresses the following Helix issues and references them in the PR description:
 
-(#200 - Link your issue number here)
+(#200 - Link your issue number here: You can write "Fixes #XXX")
 
 ### Description
 
