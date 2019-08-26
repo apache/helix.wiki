@@ -50,7 +50,7 @@ The following is the Pull Request description template every Pull Request should
 
 ### Issues
 
-- [ ] My PR addresses the following Helix issues and references them in the PR title:
+- [ ] My PR addresses the following Helix issues and references them in the PR description:
 
 (#200 - Link your issue number here)
 
