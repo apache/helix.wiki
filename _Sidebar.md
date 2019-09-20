@@ -6,7 +6,9 @@
 
  [Pull Request Description Template](https://github.com/apache/helix/wiki/Pull-Request-Description-Template)	
 
- [Pull Request Merge Steps](https://github.com/apache/helix/wiki/Pull-Request-Merge-Steps)	
+ [Pull Request Merge Steps](https://github.com/apache/helix/wiki/Pull-Request-Merge-Steps)
+
+ [Helix Code Style in IntelliJ](https://github.com/apache/helix/wiki/Helix-Code-Style-in-Intellij-IDE)
 
 ## Design Documents
 
