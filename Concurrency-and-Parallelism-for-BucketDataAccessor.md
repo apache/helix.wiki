@@ -38,10 +38,11 @@ For these two ZNodes, synchronization now becomes a problem. For this, we'll use
 ## Optimistic Concurrency Control
 Helix's data accessor supports a ZkClient interface called DataUpdater that we can instrument to implement a ZNode version-based optimistic concurrency control. It goes like this:
 
-Read old stats
-Write with the expected version from the stats that was read in Step 1
-If the versions don't match, retry the write
-Monotonically Increasing Version Number
+1. Read old stats
+1. Write with the expected version from the stats that was read in Step 1
+1. If the versions don't match, retry the write
+
+## Monotonically Increasing Version Number
 Another property to add to the solution is that it will essentially adopt the idea of MVCC and have versions increase monotonically. This ensures that there will never be version conflicts.
 
 To prevent an integer overflow, we will reset the number at a high-enough version number (Integer.MAX_VALUE for example). Or another easier option is using long.
