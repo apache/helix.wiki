@@ -4,6 +4,12 @@ This page explains what kind of new modules will be added and which modules will
 # Why?
 The helix-core module has evolved and has become a hodgepodge of all Helix's core classes. The biggest motivation comes from the initiative to separate all metadata-related functionalities (ZooKeeper for example) into a separate module.
 
+Perceived benefits include
+* Monitoring (DynamicMBean in Helix's ZkClient)
+* Access control (on roadmap)
+* Separating modules also decouples helix-core from ZooKeeper APIs. What this means is that we could have separate deployment cadences and isolate problems better.
+* Another perceived benefit is that we could remove the import of the IOItec ZK library - it is known to have a few bugs (which have been fixed in Helix's ZkClient) and have backward-compatibility issues.
+
 # New Structure
 
 * helix-common
