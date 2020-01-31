@@ -20,3 +20,14 @@ ZkClient and the supporting classes thereof will all be placed in zookeeper-api.
 
 # Existing Modules
 Existing modules will get an update to the library imports in their respective pom.xml. Instead of just importing helix-core, the existing modules will import both helix-core and zookeeper-api.
+
+# Migration Guide
+1. All the classes in helix-common kept the same package structure they had in helix-core, so there should be no code change required.
+2. For ZK-related classes, most of them are backported by way of subclassing. But if you used IOItec classes explicitly, you'll need to fix the imports (because we no longer import IOItec!). Do the following:
+
+Find-replace in your project: 
+- org.I0Itec -> org.apache.helix.zookeeper.api
+E.g.) 
+import org.I0Itec.zkclient.ZkServer; 
+becomes
+import org.apache.helix.zookeeper.api.zkclient.ZkServer;
