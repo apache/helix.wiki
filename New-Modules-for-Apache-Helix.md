@@ -31,3 +31,14 @@ E.g.)
 import org.I0Itec.zkclient.ZkServer; 
 becomes
 import org.apache.helix.zookeeper.api.zkclient.ZkServer;
+
+3. If you use I0Itec's ZkClient directly in your project, you'll want to change those to using HelixZkClient via the static factories provided. There are two types of factories Helix provides:
+1. SharedZkClientFactory - one shared ZkClient that has multiple ZkConnections inside it. Use for CRUD operations.
+2. DedicatedZkClientFactory - one ZkClient with one ZkConnection. The behavior of this is same as if you used a raw ZkClient.
+
+`    ZkClient client = new ZkClient("localhost:2191", 10000, 10000, new ZNRecordSerializer());
+    HelixZkClient.ZkConnectionConfig zkConnectionConfig =
+        new HelixZkClient.ZkConnectionConfig("localhost:2191")
+            .setSessionTimeout(10000);
+    HelixZkClient client = DedicatedZkClientFactory.getInstance().buildZkClient(zkConnectionConfig,
+        new HelixZkClient.ZkClientConfig().setZkSerializer(new ZNRecordSerializer()));`
