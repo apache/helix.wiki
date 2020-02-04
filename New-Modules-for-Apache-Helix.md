@@ -37,12 +37,11 @@ import org.apache.helix.zookeeper.api.zkclient.ZkServer;
 2. DedicatedZkClientFactory - one ZkClient with one ZkConnection. The behavior of this is same as if you used a raw ZkClient.
 
 See the example below:
-`ZkClient client = new ZkClient("localhost:2191", 10000, 10000, new ZNRecordSerializer());`
+> ZkClient client = new ZkClient("localhost:2191", 10000, 10000, new ZNRecordSerializer());
 
 becomes
 
-`    HelixZkClient.ZkConnectionConfig zkConnectionConfig =`
-        `new HelixZkClient.ZkConnectionConfig("localhost:2191")`
-            `.setSessionTimeout(10000);`
-    `HelixZkClient client = DedicatedZkClientFactory.getInstance().buildZkClient(zkConnectionConfig,`
-        `new HelixZkClient.ZkClientConfig().setZkSerializer(new ZNRecordSerializer()));`
+> HelixZkClient.ZkConnectionConfig zkConnectionConfig = new HelixZkClient.ZkConnectionConfig("localhost:2191").setSessionTimeout(10000);
+> HelixZkClient client = DedicatedZkClientFactory.getInstance().buildZkClient(zkConnectionConfig, new HelixZkClient.ZkClientConfig().setZkSerializer(new ZNRecordSerializer()));
+
+Note that HelixZkClient is a fully-compatible interface with I0Itec's ZkClient.
