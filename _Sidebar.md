@@ -13,7 +13,7 @@
 ## Design Documents
 
 #### New Modules
- [helix-common and zookeeper-api](https://github.com/apache/helix/wiki/New-modules-for-Apache-Helix)
+ [New ZooKeeper module for Apache Helix](https://github.com/apache/helix/wiki/New-modules-for-Apache-Helix)
 
 #### Weight-aware Globally Evenly-distributed Rebalancer	
  [Weight-aware Globally Evenly-distributed Rebalancer](https://github.com/apache/helix/wiki/Weight-aware-Globally-Evenly-distributed-Rebalancer)	
