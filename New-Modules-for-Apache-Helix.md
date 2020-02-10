@@ -11,9 +11,11 @@ Perceived benefits include
 * Another perceived benefit is that we could remove the import of the IOItec ZK library - it is known to have a few bugs (which have been fixed in Helix's ZkClient) and have backward-compatibility issues.
 
 # New Structure
+* metrics-common
+A module that contains all MBean-related metric classes.
 
 * helix-common
-All classes that are common to Helix-related classes (such as ZNRecord, HelixException, etc.) and metric components will be moved to helix-common.
+All classes that are common to Helix-related classes (such as ZNRecord, HelixException, etc.) will be moved to helix-common.
 
 * zookeeper-api
 ZkClient and the supporting classes thereof will all be placed in zookeeper-api.
