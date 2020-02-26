@@ -88,5 +88,5 @@ The following is the Pull Request description template every Pull Request should
 
 ### Code Quality
 
-- [ ] My diff has been formatted using helix-style.xml
+- [ ] My diff has been formatted using helix-style.xml (helix-style-intellij.xml if IntelliJ IDE is used)
 
