@@ -41,7 +41,8 @@ Copy the following markdown and paste it into your Pull Request's description. N
 
 ### Code Quality
 
-- [ ] My diff has been formatted using helix-style.xml (helix-style-intellij.xml if IntelliJ IDE is used)
+- [ ] My diff has been formatted using helix-style.xml 
+(helix-style-intellij.xml if IntelliJ IDE is used)
 ```
 
 # Pull Request Title and Description Template
