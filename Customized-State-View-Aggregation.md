@@ -11,7 +11,7 @@ Helix will provide all customers the ability to define their own states for each
 
 ## System Architecture and Components
 
-
+![](https://user-images.githubusercontent.com/56051770/80921967-ba30e500-8d2e-11ea-93f7-7cdb6d5b2159.jpeg)
 The above figure shows the whole pipeline of Helix customized state view aggregation. 
 
 To use Helix customized state and aggregated view, customers should firstly call a Helix REST API or directly call a Helix java API to set a cluster level config, called aggregation config. If the customer does not config this field, they can still use Helix to record their customized states, but Helix will by default skip the aggregation process, as the aggregation will take a fair amount computing and storage resources. Only when customers specifically notify Helix that they want the aggregation by adding the state name in the aggregation config, Helix will do the aggregation and output the results to Zookeeper.
