@@ -1,0 +1,1 @@
+Implement participant auto registration for cloud environment
