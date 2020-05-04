@@ -18,11 +18,11 @@ Besides the enhanced cluster creation API, Helix also provides a set  of cloud s
 Helix provides cloud configs at two different levels, one is at cluster level, and the other is at participants level. We describe them separately.
 At cluster level, we have a new znode called CloudConfig in zookeeper. It has a few fields that store the relatively static cloud information for the whole cluster as follows. Similar to other existing configs, Helix provides cloud config builder, validation, get/set functions.
 
-*CLOUD_ENABLED determine whether the cluster is inside cloud environment
-*CLOUD_PROVIDER denote what environment the cluster is in, e.g. Azure, AWS, or Customized
-*CLOUD_ID the cloud Id that belongs to this cluster
-*CLOUD_INFO_SOURCE the source for retrieving the cloud information
-*CLOUD_INFO_PROCESSOR_NAME the name of the function that processes the fetching and parsing of cloud information
+* CLOUD_ENABLED determine whether the cluster is inside cloud environment
+* CLOUD_PROVIDER denote what environment the cluster is in, e.g. Azure, AWS, or Customized
+* CLOUD_ID the cloud Id that belongs to this cluster
+* CLOUD_INFO_SOURCE the source for retrieving the cloud information
+* CLOUD_INFO_PROCESSOR_NAME the name of the function that processes the fetching and parsing of cloud information
 
 The first three fields are required, and the last two are optional. If the user chooses to use the provider that already has default implementations in Helix, e.g., Azure, he does not need to provide the last two fields. As Helix already provides the default value for these two fields in system property, which is considered as a bundle with Azure implementation mentioned above. If the user uses customized providers, or chooses some other cloud environment that does not have any implementation in Helix yet, he needs to provide the last two fields.  Note that customized cloud config should be provided through the config files (cfg2) of the MP that runs client side code. 
 
