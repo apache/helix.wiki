@@ -6,10 +6,13 @@ In this feature, we focus on one opportunity of Helix in cloud environment to he
 
 In on premise environment, it is hard for each participant to get its own fault domain information. But in cloud environment, there is a good opportunity to realize full automation as a lot of cloud providers give this information to each individual participant through a metadata endpoint. For example, for AWS, Azure, and GCP, they all use a fixed IP address http://169.254.169.254/ for each instance to get their metadata information which contains domain information. In AWS, the field is named as "placement"; in Azure, the field is named as "PlatformUpdateDomain"; in GCP, the field is named as "zone". It is usually just an integer dictating which fault domain the instance belongs to.
 
+# High Level Flow
+![](https://user-images.githubusercontent.com/56051770/80925043-91661b00-8d41-11ea-92fb-3d02ce645d60.jpg)
+
 # Implementation
 ![](https://user-images.githubusercontent.com/56051770/80928520-ef066180-8d59-11ea-8581-1de03951dc99.png)
 
-At a high level, Helix will provide the following main components. 
+At a high level, Helix provides the following main components. 
 ## Provide enhanced REST and Java APIs for cluster creation and cloud config update
 Helix will enhance current cluster creation REST API as well as Java API with an extra field that denotes whether the cloud is enabled or not. If it’s enabled, Helix will help create the cluster with default Azure cloud environment. 
 
@@ -24,7 +27,7 @@ At cluster level, we have a new znode called CloudConfig in zookeeper. It has a 
 * CLOUD_INFO_SOURCE the source for retrieving the cloud information
 * CLOUD_INFO_PROCESSOR_NAME the name of the function that processes the fetching and parsing of cloud information
 
-The first three fields are required, and the last two are optional. If the user chooses to use the provider that already has default implementations in Helix, e.g., Azure, he does not need to provide the last two fields. As Helix already provides the default value for these two fields in system property, which is considered as a bundle with Azure implementation mentioned above. If the user uses customized providers, or chooses some other cloud environment that does not have any implementation in Helix yet, he needs to provide the last two fields.  Note that customized cloud config should be provided through the config files (cfg2) of the MP that runs client side code. 
+The first three fields are required, and the last two are optional. If the user chooses to use the provider that already has default implementations in Helix, e.g., Azure, he does not need to provide the last two fields. As Helix already provides the default value for these two fields in system property, which is considered as a bundle with Azure implementation mentioned above. If the user uses customized providers, or chooses some other cloud environment that does not have any implementation in Helix yet, he needs to provide the last two fields. 
 
 At participant level, Helix provides detailed cloud properties, which is more related to the participant’s actions. For default value, Helix provides Azure cloud properties, including features such as http timeout when querying AIMS in Azure, max retry times, etc. If users would like to use their customized config for participants, they can input the specific properties through ZKHelixManager, which is passed into participants.
  
@@ -36,6 +39,3 @@ Helix provides the implementation of processing (fetching and parsing) Azure clo
 
 ## Implement participant auto registration logic
 In the auto registration process, the participant will first query cloud config and decide what environment it is in. Based on this information, the participant will call the corresponding cloud instance information processor as mentioned above. There are two steps. The first one is to retrieve cloud instance information, and the second one is to parse and validate the information and return a desired response to participant. Take Azure for example, as shown below, a few steps are needed before the participant can auto join the cluster. 
-
-# How to use
-![](https://user-images.githubusercontent.com/56051770/80925043-91661b00-8d41-11ea-92fb-3d02ce645d60.jpg)
