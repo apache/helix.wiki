@@ -23,4 +23,6 @@
  [DataAccessor for Assignment Metadata](https://github.com/apache/helix/wiki/Storing-Assignment-Metadata-in-ZooKeeper)	
 
  [Concurrency and Parallelism for BucketDataAccessor](https://github.com/apache/helix/wiki/Concurrency-and-Parallelism-for-BucketDataAccessor)
-  
+
+#### Zookeeper Client Routing
+ [FederatedZkClient](https://github.com/apache/helix/wiki/FederatedZkClient)
