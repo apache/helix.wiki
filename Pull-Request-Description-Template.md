@@ -5,7 +5,7 @@ Copy the following markdown and paste it into your Pull Request's description. N
 
 - [ ] My PR addresses the following Helix issues and references them in the PR description:
 
-(#200 - Link your issue number here: You can write "Fixes #XXX")
+(#200 - Link your issue number here: You can write "Fixes #XXX". Please use the proper keyword so that the issue gets closed automatically. See https://docs.github.com/en/github/managing-your-work-on-github/linking-a-pull-request-to-an-issue)
 
 ### Description
 
