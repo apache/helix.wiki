@@ -12,7 +12,7 @@ This wiki outlines design and implementation for such ZkClient: FederatedZkClien
 # Glossary
 * **Zookeeper namespace**: a managed Zookeeper service for an application or a tenant group. A Zookeeper namespace has one or more Zookeeper realms.
 * **Zookeeper realm**: a Zookeeper ensemble consisting of multiple Zookeeper instances to service coordination service.
-* ZK path sharding key: a string key used by metadata directory service to lookup which ZK realm a given ZK path corresponds to. We could put different Helix cluters into different ZK realms and the cluster name is its ZK sharding key. Eg. given a ZK path “/clusterName/instances/currentstates”, its sharding key is “/clusterName”.
+* **ZK path sharding key**: a string key used by metadata directory service to lookup which ZK realm a given ZK path corresponds to. We could put different Helix cluters into different ZK realms and the cluster name is its ZK sharding key. Eg. given a ZK path “/clusterName/instances/currentstates”, its sharding key is “/clusterName”.
 * **Metadata store directory service**: a Helix REST service to lookup mappings of ZK path -> ZK realm. It populates routing information from ZK and provides REST endpoints for applications to query routing information that translate a ZK path to its corresponding ZK realm.
 * **Helix data access JAVA API**: public interfaces for Helix applications to access ZK. Eg., HelixDataAccessor, HelixPropertyAccessor, HelixAdmin, etc.
 
@@ -21,7 +21,7 @@ Helix applications create Helix Java API to access Zookeeper. Inside Helix Java 
 
 ![image](https://user-images.githubusercontent.com/5187721/88502950-fcac3b80-cf84-11ea-8993-bace4652d550.png)
 
-Let's zoom in FederatedZkClient and see how it is implemented. Inside one FederatedZkClient instance, there are multiple ZK connections that talk to different ZK realms. Considering the complexity of implementing a ZkClient from scratch, we use existing raw ZkClient to implement FederatedZkClient by wrapping raw ZkClient inside FederatedZkClient. Each raw ZkClient connects to one ZK realm. FederatedZkClient reads routing data from metadata store directory service or Zookeeper and keeps the routing data as cache in FederatedZkClient object. This
+Let's zoom in FederatedZkClient and see how it is implemented. Inside one FederatedZkClient instance, there are multiple ZK connections that talk to different ZK realms. Considering the complexity of implementing a ZkClient from scratch, we use existing raw ZkClient to implement FederatedZkClient by wrapping raw ZkClient inside FederatedZkClient. Each raw ZkClient connects to one ZK realm. FederatedZkClient reads routing data from metadata store directory service or Zookeeper and keeps the routing data as cache in FederatedZkClient object.
 
 ![image](https://user-images.githubusercontent.com/5187721/88503983-1733e400-cf88-11ea-917b-50e8a5f27976.png)
 
