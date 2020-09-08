@@ -26,3 +26,6 @@
 
 #### Zookeeper Client Routing
  [FederatedZkClient](https://github.com/apache/helix/wiki/FederatedZkClient)
+
+#### Task Framework
+ [Task Framework IdealState Dependency Removal Progression](https://github.com/apache/helix/wiki/Task-Framework-IdealState-Dependency-Removal-Progression)
