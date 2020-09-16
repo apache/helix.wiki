@@ -4,7 +4,7 @@ This document outlines the progression of removing IdealState dependency from Ta
 # Progression Phases
 ## Phase 1
 ### Status
-In code review: https://github.com/apache/helix/pull/1326
+Merged: https://github.com/apache/helix/pull/1326
 
 ### Change Logs
 * In ResourceComputationStage, Resources are computed based on WorkflowConfigs and JobConfigs. This section of new code is placed after IdealState reading to overwrite the IdealState result; this allows the controller to function correctly without client side update;
