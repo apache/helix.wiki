@@ -4,6 +4,8 @@
 ## Resources for Contributors
  [Pull Request Guidelines](https://github.com/apache/helix/wiki/Pull-Request-Guidelines)	
 
+ [Pull Request Testing](https://github.com/apache/helix/wiki/Pull-Request-Testing)
+
  [Pull Request Description Template](https://github.com/apache/helix/wiki/Pull-Request-Description-Template)	
 
  [Pull Request Merge Steps](https://github.com/apache/helix/wiki/Pull-Request-Merge-Steps)
