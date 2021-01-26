@@ -23,7 +23,7 @@ ZkClient and the supporting classes thereof will all be placed in zookeeper-api.
 # Existing Modules
 Existing modules will get an update to the library imports in their respective pom.xml. Instead of just importing helix-core, the existing modules will import both helix-core and zookeeper-api.
 
-# Migration Guide
+# Migration Guide for Helix Applications
 1. All the classes in helix-common kept the same package structure they had in helix-core, so there should be no code change required.
 2. For ZK-related classes, most of them are backported by way of subclassing. But if you used IOItec classes explicitly, you'll need to fix the imports (because we no longer import IOItec!). Do the following:
 
@@ -47,3 +47,11 @@ becomes
 > HelixZkClient client = DedicatedZkClientFactory.getInstance().buildZkClient(zkConnectionConfig, new HelixZkClient.ZkClientConfig().setZkSerializer(new ZNRecordSerializer()));
 
 Note that HelixZkClient is a fully-compatible interface with I0Itec's ZkClient.
+
+# Migration Guide for General ZooKeeper Clients
+
+If your use case does not require client-side sharding/routing (ZooScalability), then you can simply use the ZkClient implementation with a Builder in the following package:
+
+> org.apache.helix.zookeeper.impl.client.ZkClient
+
+If you wish to take advantage of ZooScalability, we have other implementations of ZkClient with varying degrees of abstraction that incorporates client-side routing. These ZkClient implementations follow the interface `org.apache.helix.zookeeper.api.client.RealmAwareZkClient.java`.
