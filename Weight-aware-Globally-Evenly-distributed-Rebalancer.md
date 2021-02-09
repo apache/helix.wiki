@@ -72,10 +72,17 @@ Because of these concerns, we propose to implement a new rebalancer instead of d
 The minimal set of steps to activate the WAGED rebalancer.
 
 1. Configuring the capacity keys in the Cluster Config. For example, DISK_USAGE_GB, etc.
-1. As mentioned, Helix does not understand the meaning of these capacity keys. They will be used to match the instance capacity and partition weight.
-1. Configuring the instance capacity in the Instance Config. For example, DISK_USAGE_GB = 1000.
-1. Configuring the partition weight in the Resource Config. For example, DISK_USAGE_GB = 20.
-1. Modifying the Helix resource IdealStates to update with the WAGED rebalancer classname.
+> ClusterConfig.setInstanceCapacityKeys(List<String> capacityKeys)
+
+As mentioned, Helix does not understand the meaning of these capacity keys. They will be used to match the instance capacity and partition weight.
+
+2. Configuring the instance capacity in the Instance Config. For example, DISK_USAGE_GB = 1000.
+> ClusterConfig.setDefaultInstanceCapacityMap(Map<String, Integer> capacityDataMap)
+
+3. Configuring the partition weight in the Resource Config. For example, DISK_USAGE_GB = 20.
+> ClusterConfig.setDefaultPartitionWeightMap(Map<String, Integer> weightDataMap)
+
+4. Modifying the Helix resource IdealStates to update with the WAGED rebalancer classname.
 
 For example,
 
@@ -85,7 +92,7 @@ For example,
 >     "IDEAL_STATE_MODE" : "AUTO_REBALANCE",
 >     "MIN_ACTIVE_REPLICAS" : "2",
 >     "NUM_PARTITIONS" : "1024",
->     "REBALANCER_CLASS_NAME" : "org.apache.helix.controller.rebalancer.WagedRebalancer",
+>     "REBALANCER_CLASS_NAME" : "org.apache.helix.controller.rebalancer.waged.WagedRebalancer",
 >     "REBALANCE_MODE" : "FULL_AUTO",
 >     "REPLICAS" : "3",
 >     "STATE_MODEL_DEF_REF" : "MasterSlave"
