@@ -26,7 +26,7 @@
 
  [Concurrency and Parallelism for BucketDataAccessor](https://github.com/apache/helix/wiki/Concurrency-and-Parallelism-for-BucketDataAccessor)
 
-#### Zookeeper Client Routing
+#### Zookeeper Client
  [FederatedZkClient](https://github.com/apache/helix/wiki/FederatedZkClient)
 
 #### Task Framework
