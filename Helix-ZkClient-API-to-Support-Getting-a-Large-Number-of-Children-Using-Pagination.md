@@ -7,6 +7,7 @@ If there are too many children and the packet exceeds the limit, zkClient will h
 # Feature Summary
 Here is a summary of the pagination feature:
 * No code change is required for helix users to adopt pagination, because helix ZkClient has integrated the existing API getChildren(path) with the native zookeeper pagination API.
+* Paginated getChildren() requires ZK server to support pagination. Open source ZK does not support pagination yet.
 * Helix ZkClient is compatible with both open source apache zookeeper and internal zookeeper. It automatically detects whether the pagination feature is supported: if not, it’ll fallback to the regular non-paginated getChildren.
 * If all children exceed the `jute.maxbuffer`, zookeeper server will return one page of children just under `jute.maxbuffer`, and then Helix ZkClient automatically sends another call to zookeeper server to get the next page, until all children are fetched.
 * Helix user makes only one call to helix ZkClient to get all children, just like the original behavior.
