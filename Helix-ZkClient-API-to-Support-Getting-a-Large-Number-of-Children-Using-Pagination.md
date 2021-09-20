@@ -65,9 +65,9 @@ If paginated getChildren is called in helix zkClient, but the zk server doesn’
 * cache whether the paginated API is supported or not, so later calls always use the same getChilden API.
 
 # Mechanism to Enable Pagination
-To enable this feature, both the application's ZK server and client need to bump up the zookeeper version that supports the pagination API. The open source apache zookeeper does not yet support pagination. Pagination is supported in this fork of zookeeper: [linkedin/zookeeper](https://github.com/linkedin/zookeeper/tree/li-dev/3.6.2-1)
+To enable this feature, both the application's ZK server and client need to bump up the zookeeper version that supports the pagination API. The open source apache zookeeper does not yet support pagination. Pagination is supported in this fork of zookeeper: [linkedin/zookeeper](https://github.com/linkedin/zookeeper/tree/li-dev/3.6.2-1). User's zookeeper server needs to adopt the pagination feature to have a custom build for deployment.
 
-In Helix ZkClient, there is a system property config to disable leveraging zookeeper’s paginated getChildren.
+On the application side, Helix ZkClient also needs the custom ZK build. The custom ZK lib needs to be a dependency in the application. In Helix ZkClient, there is a system property config to disable leveraging zookeeper’s paginated getChildren.
 
 Java system property: `zk.getChildren.pagination.disabled`:
 * Java system property on client side. Default value is false.
@@ -76,6 +76,5 @@ Java system property: `zk.getChildren.pagination.disabled`:
 
 Below is a table to show if the paginated getChildren is enabled in Helix ZkClient, based on whether or not pagination is supported in helix ZK client dependency and ZK server. If and only if both helix ZK client dependency and ZK server support pagination, the paginated getChildren is enabled and used in Helix ZkClient.
 
-(Yes - pagination is supported; No - pagination is not supported)
-
 <img src="https://user-images.githubusercontent.com/5187721/133382093-f00ce4e9-6943-411f-92f2-1ca8abf89d71.png" width=60%>
+(Yes - pagination is supported; No - pagination is not supported)
