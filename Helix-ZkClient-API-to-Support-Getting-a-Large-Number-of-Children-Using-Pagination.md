@@ -77,4 +77,5 @@ Java system property: `zk.getChildren.pagination.disabled`:
 Below is a table to show if the paginated getChildren is enabled in Helix ZkClient, based on whether or not pagination is supported in helix ZK client dependency and ZK server. If and only if both helix ZK client dependency and ZK server support pagination, the paginated getChildren is enabled and used in Helix ZkClient.
 
 <img src="https://user-images.githubusercontent.com/5187721/133382093-f00ce4e9-6943-411f-92f2-1ca8abf89d71.png" width=60%>
+
 (Yes - pagination is supported; No - pagination is not supported)
