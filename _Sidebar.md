@@ -18,7 +18,7 @@
  [ZooKeeper API module for Apache Helix](https://github.com/apache/helix/wiki/New-modules-for-Apache-Helix)
 
 #### Weight-aware Globally Evenly-distributed Rebalancer	
- [Weight-aware Globally Evenly-distributed Rebalancer](https://github.com/apache/helix/wiki/Weight-aware-Globally-even-distribute-Rebalancer)	
+ [Rebalancer](https://github.com/apache/helix/wiki/Weight-aware-Globally-even-distribute-Rebalancer)	
 
  [Cluster Change Detector](https://github.com/apache/helix/wiki/Cluster-Change-Detector-for-Helix-Rebalancer)	
 
