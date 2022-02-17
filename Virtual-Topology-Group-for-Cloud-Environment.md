@@ -1,5 +1,5 @@
 # Abstract
-As increasing number companies are moving toward cloud like AWS and Azure, the storage and media units should be able to adapt to the requirements imposed by those cloud providers. One of the main components that we are going to use in Azure is the concept of Virtual Machine Scale Set (VMSS). VMSS allows you to create and manage a group of load balanced VMs. These VMs are spread across fault domains, which we are about to discuss in this document.
+As increasing number of companies are moving toward cloud like AWS and Azure, the storage and media units should be able to adapt to the requirements imposed by those cloud providers. One of the main components that we are going to use in Azure is the concept of Virtual Machine Scale Set (VMSS). VMSS allows you to create and manage a group of load balanced VMs. These VMs are spread across fault domains, which we are about to discuss in this document.
 We introduce the concept of virtual topology group, or virtual fault zone, as a virtualization layer on top of the physical fault domain. REST APIs are provided to users to set up or adjust the number of virtual zones. Application rolling upgrade will respect the virtual zone topology. While this virtualization layer does not give us more fault tolerance, this allows us for more control over the fault zone in cloud environments where direct change or override may not be supported.
 
 ![image](https://user-images.githubusercontent.com/19682637/154334336-9f22d1a5-1cf2-4bfd-9a8b-391e89c34227.png)
@@ -119,8 +119,97 @@ A system diagram as below and we will talk about some key steps.
 We check against CloudConfig and only proceed if we are on a cloud environment. 
 The number of virtual groups to assign should not exceed the number of instances in the cluster.
 Cluster topology-aware rebalance should be enabled.
-###Maintenance mode
+### Maintenance mode
 We want to make sure the cluster is in maintenance mode while doing the critical configuration change. Controlled by a boolean param, we provides two modes for this:
 1. Auto maintenance mode – Cluster enters and exit maintenance mode itself within the service
 2. User Control – We let users control the maintenance mode either manually or automatically, while the service doesn’t modify it.
+
 Either case, we ensure cluster maintenance mode is on before making any config changes to avoid unexpected intervention. If mode 1 is used and the cluster is already in maintenance mode, an exception will be thrown. 
+
+### Configs update
+Once we have the virtual zone mapping assignment, effectively,  we want to change TOPOLOGY and FAULT_ZONE_TYPE of cluster config, and DOMAIN of instance config. There are a few options with different tradeoffs. Below takes one instance being assigned virtualZone=vzone_1 as an example.
+
+![image](https://user-images.githubusercontent.com/19682637/154378774-24c4603c-317f-4522-baca-54bdfecd6948.png)
+
+### API
+Once this API is being called, the virtual zones info will be updated in cluster config as discussed  above. Then calculation will be done to decide the virtual grouping assignment and update all instance configs accordingly.
+
+Java API for using virtual grouping
+```
+public void addVirtualTopologyGroup(String clusterName, Map<String, String> customFields)
+```
+REST API for using virtual grouping
+```
+curl -X POST -H "Content-Type: application/json" http://localhost:12954/admin/v2/clusters/myCluster?command=addVirtualTopologyGroup -d "{"virtualTopologyGroupName": "virtual_zone", "virtualTopologyGroupNumber": 20, “autoMaintenanceModeDisabled” : true}"
+```
+
+### Virtual topology group mapping
+In this step, we take inputs of physical zone mapping and number of virtual groups, then compute the assignment of virtual groups for each instance. The implementation details and analysis will be discussed in the next section.
+We made a few decisions for the mapping framework and algorithm:
+1. The mapping algorithm is stateless, any stateful implementation is outside the scope of this RFC
+2. The mapping only supports the case where VFD > HFD in this RFC. VMSS allows us to change HFD dynamically within the upper bound. For smaller VFD cases, virtual grouping is not needed at all since we can utilize the physical fault zones directly. 
+
+
+## Algorithms
+The goal of the algorithm is to re-assign instance mapping from #HFD groups to #VFD groups while maintaining reasonable fault tolerance and reducing rolling upgrade impact.
+There are two scenarios, one is during application rolling upgrade and deployment. Because applications respect the replica and virtual zone mapping, one virtual zone goes down at a time – we don’t have to worry about it. The other is regarding Azure VM freeze or maintenance, one HFD goes down or in case of rack/switch failure, we want to make sure the algorithm can isolate and minimize the impact conveyed to the virtual zone layer. 
+### Metrics
+If we map 5 HFDs to 7 VFDs, it’s inevitable that there exists at least one HFD that maps to multiple VFDs. That means in the worst case scenario, one HFD goes down, more than 1 VFD and replica could be down. There is no way we can prevent this, as “hard” fault tolerance is bounded by the underlying physical fault zones. Hereby we define a few metrics to evaluate the mapping algorithms.
+
+#### Evenness
+This measures the property of each virtual group. It’s common sense that each virtual group should be as same as possible in terms of number of instances and underlying physical zones.
+![image](https://user-images.githubusercontent.com/19682637/154379166-ace00987-4d11-48e6-a497-96c83b233c80.png)
+
+In above example, the max instances per group is 2, min is 1, we have rangeGroupInstances == 1
+Also notice virtual group V2 covers both A and B, while all other groups have only one, we have rangeCoveredZones == 1 , and maxCoveredZones == 2
+
+#### Fault Tolerance
+We want to measure how much impact to the virtual zone if one or more physical zones go down. In the above example, any physical zone goes down, two virtual zones are impacted and it’s quite symmetric. To formalize, we want to minimize two criteria:
+1. The number of virtual zones one physical zone maps to, measured by maxImpactVirtualZones
+2. The range of impacted virtual zones for a physical zone (max - min), measured by rangeImpactVirtualZones
+Another view of fault tolerance is the number of fault zones failure the system can keep running with at least one replica. It’s bounded by `#HFD`, if it’s 5, the failure number the system can keep running with is between 0 to 4, depending on `#HFD` and `#VFD` and grouping. Heuristically, it can be optimized by setting `#VFD == k * #HFD` and have each VFD only covers one HFD.
+#### Deterministic
+We want the algorithm to be deterministic, with the same input always getting the same assignment.
+#### Stability
+We also measure the impact of virtual group change when we add or remove hosts from HFD. We compare two assignments with the same virtual group number, how many hosts are assigned different virtual zone id.
+
+### Implementations
+**FIFO** (optimal)
+
+An algorithm to iterate sorted instances list and assign one virtual group at a time, only start to assign  virtual group_N+1 until virtual group_N is filled to its capacity. 
+Given that `instances.size = instancesPerGroup * numGroups + residuals`, we break `residuals` into the first few groups, as a result each virtual group will have either `instancesPerGroup` or `instancesPerGroup + 1` instances.
+
+**Round robin**
+
+We sort instances by name under each HFD and concatenate them in an array, then assign virtual groups based on mod on instance index. This round-robin assignment will divide each HFD evenly across all VFD and this will have bad fault tolerance.
+
+**Combined**
+
+This combines the above two, the difference is on the assignment of residuals. This scheme first follows FIFO to assign [instancesPerGroup] for each virtual group, but uses round-robin strategy for the rest [residuals].
+
+
+### Analysis
+We conducted benchmark and the result shows FIFO scheme features the best overall fault tolerance and stability.
+
+As a side note, we don’t want to over complicate the algorithm for a few reasons. First, the impact of many factors are hard to measure, e.g. uneven HFD allocation, tradeoffs between virtual group balance and minimize physical zone etc. There could hardly be a “best” algorithm. Second, the ROI of more advanced algorithms or frameworks is unclear as different rebalancers act differently to topology change, optimizing virtual group assignment alone won’t necessarily reduce partition shuffling. 
+
+
+# Potential Impact
+## Fault tolerance
+Helix will assign one replica per virtual group, application rolling upgrade will respect the virtual topology. As a result, only one replica goes down at a time. 
+
+However, the “hard” fault tolerance is still bound by HFD. Helix DOES NOT provide more fault tolerance with virtual topology group. For the case of Azure VM freeze or maintenance, one HFD may be partially down and more than one replicas on the HFD may be affected.
+
+If there are 5 HFDs and 10 virtual zones, and one resource has 2 replicas. It’s guaranteed 2 replicas live on different virtual zones, but not necessarily on different HFD. It’s recommended that we assign the same value of virtual zones and replication factor for all resources on the cluster.
+
+
+## Rebalancer
+Now we discuss the potential impact of using the above API in Azure environment. We have done some experiment from Helix side to help identify whether there is any risk.
+* First time to call the API
+When the API is used in a cluster for the first time, reshuffle will happen in the cluster, which is not a big concern as it is a one time effort.
+* Add more nodes to existing virtual zones
+The new nodes will have their Azure fault zone auto populated. Then we need to call the above API for virtual zone assignment. Note that this call will also cause reshuffle in the cluster. The degree of the movement cannot be guaranteed, however, Helix can guarantee that the minimum replica is satisfied all the time.
+* Add more virtual zones
+If more virtual zones are added, we also need to call the above API to reassign nodes to different virtual zones. This call will also cause reshuffle in the cluster. The degree of the movement cannot be guaranteed, however, Helix can guarantee that the minimum replica is satisfied all the time.
+* Cluster shrink
+When nodes leave the cluster due to different reasons, the above API is also needed to be called for reassignment of nodes. It will cause reshuffle in the cluster across zones. Still, Helix can guarantee that the minimum replica is satisfied all the time.
