@@ -26,6 +26,8 @@
 
  [Concurrency and Parallelism for BucketDataAccessor](https://github.com/apache/helix/wiki/Concurrency-and-Parallelism-for-BucketDataAccessor)
 
+#### Virtual Topology Group
+[Virtual Topology Group Design](https://github.com/apache/helix/wiki/Virtual-Topology-Group-for-Cloud-Environment)
 #### Zookeeper Client
  [FederatedZkClient](https://github.com/apache/helix/wiki/FederatedZkClient)
 
