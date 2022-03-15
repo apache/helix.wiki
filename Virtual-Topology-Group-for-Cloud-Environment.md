@@ -140,8 +140,21 @@ public void addVirtualTopologyGroup(String clusterName, Map<String, String> cust
 ```
 REST API for using virtual grouping
 ```
-curl -X POST -H "Content-Type: application/json" http://localhost:12954/admin/v2/clusters/myCluster?command=addVirtualTopologyGroup -d "{"virtualTopologyGroupName": "virtual_zone", "virtualTopologyGroupNumber": 20, “autoMaintenanceModeDisabled” : true}"
+curl -X POST -H "Content-Type: application/json" http://localhost:12954/admin/v2/clusters/myCluster?command=addVirtualTopologyGroup -d '{"virtualTopologyGroupName": "virtual_zone", "virtualTopologyGroupNumber": 20, “autoMaintenanceModeDisabled” : true}'
 ```
+#### params
+* `virtualTopologyGroupName`
+
+Required, the name of the virtual topology group. Each virtual group will be named as `{virtualTopologyGroupName}_0`, `{virtualTopologyGroupName}_1` etc.
+
+* `virtualTopologyGroupNumber`
+
+Required, the number of virtual topology groups.
+
+* `autoMaintenanceModeDisabled`
+
+Optional, default false. Whether let cluster automatically enter and exit maintenance mode. If set true, the cluster will NOT change maintenance mode status during the API call, that means it's the caller responsibility to have cluster enter and exit maintenance mode.
+Either case, the cluster must be in maintenance mode prior to critical config change during the API invocation, otherwise the API will fail.
 
 ### Virtual topology group mapping
 In this step, we take inputs of physical zone mapping and number of virtual groups, then compute the assignment of virtual groups for each instance. The implementation details and analysis will be discussed in the next section.
