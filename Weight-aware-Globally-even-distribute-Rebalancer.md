@@ -95,7 +95,7 @@ For example,
 >     "REBALANCER_CLASS_NAME" : "org.apache.helix.controller.rebalancer.waged.WagedRebalancer",
 >     "REBALANCE_MODE" : "FULL_AUTO",
 >     "REPLICAS" : "3",
->     "STATE_MODEL_DEF_REF" : "MasterSlave"
+>     "STATE_MODEL_DEF_REF" : "LeaderStandby"
 >   },
 >   "mapFields" : {},
 >   "listFields" : {}
