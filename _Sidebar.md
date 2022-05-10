@@ -35,3 +35,5 @@
 
 #### Task Framework
  [IdealState Dependency Removal Progression](https://github.com/apache/helix/wiki/Task-Framework-IdealState-Dependency-Removal-Progression)
+
+### Document Ready for Review
