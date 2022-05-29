@@ -2,7 +2,7 @@
 Before you submit a pull request from your forked repo, check that it meets these guidelines:
 
 - [ ] [Find an existing helix issue](https://github.com/apache/helix/issues) or [create a new helix issue](https://github.com/apache/helix/issues/new/choose). 
-- [ ] Mention the issue in the PR description.Every pull request should have an associated issue. 
+- [ ] Mention the issue in the PR description.  Every pull request should have an associated issue. 
 - [ ] The pull request should include tests, either as unit tests, integration tests, or both. 
 - [ ] The pull request should include the result of "mvn test" command. See [Pull Request Testing](https://github.com/apache/helix/wiki/Pull-Request-Testing) for more details.
 - [ ] [update your fork of helix](https://stackoverflow.com/questions/7244321/how-do-i-update-a-github-forked-repository/7244456#7244456)
