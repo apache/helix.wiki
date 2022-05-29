@@ -1,4 +1,3 @@
-# Pull Request Checklist
 Before you submit a pull request from your forked repo make sure that it meets these guidelines:
 
 ## PR Description
