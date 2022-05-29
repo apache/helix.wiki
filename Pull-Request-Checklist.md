@@ -5,8 +5,8 @@ Before you submit a pull request from your forked repo make sure that it meets t
 - [ ] [Find an existing helix issue](https://github.com/apache/helix/issues) or [create a new helix issue](https://github.com/apache/helix/issues/new/choose). 
 - [ ] Mention the issue number in the PR description.  
 - [ ] If adding new functionality include unit tests, integration tests, or both. 
-- [ ] Include the result of `mvn test` command in your PR's description. See [Pull Request Testing](https://github.com/apache/helix/wiki/Pull-Request-Testing) for details.
-- [ ] Make sure that your PR conforms to the [Helix PR Template](https://github.com/apache/helix/wiki/Pull-Request-Description-Template)
+- [ ] Include the result of `mvn test` command in your PR's description. See [📝 Pull Request Testing](https://github.com/apache/helix/wiki/Pull-Request-Testing) for details.
+- [ ] Make sure that your PR conforms to the [📝 Helix PR Template](https://github.com/apache/helix/wiki/Pull-Request-Description-Template)
 
 ## Branch
 
@@ -21,14 +21,14 @@ Before you submit a pull request from your forked repo make sure that it meets t
 
 ## After Creating PR
 - [ ] address reviewer comments and feedback.
-- [ ] Leave a final github comment on the PR stating: 
+- [ ] Leave a final Github comment on the PR stating: 
 
 ```
 This PR is ready to be merged 
 ```
-- [ ] `git commit --allow-empty -m "<Your PR Title>"` to create one final commit message that github will use when it squashes your branch to create one squashed commit to be merged into master.
+- [ ] `git commit --allow-empty -m "<Your PR Title>"` to create one final commit message that Github will use when it squashes your branch to create one squashed commit to be merged into master.
 
-See also the helix [PR Merge Steps](https://github.com/apache/helix/wiki/Pull-Request-Merge-Steps) 
+See also the helix [📝 PR Merge Steps](https://github.com/apache/helix/wiki/Pull-Request-Merge-Steps) 
 
 #### Tip
 
