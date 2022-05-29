@@ -1,4 +1,3 @@
-# tl;dr
 Copy the following markdown and paste it into your Pull Request's description. Note that the box could be checked by putting an "x" between brackets (e.g. [x]).
 ```
 ### Issues
