@@ -1,5 +1,3 @@
-# Pull Request Check-in Steps
-
 1. Create a PR for review.
 
 2. Address all comments and feedback. You will need at least one approval from Helix contributors. In order to become a Helix contributor, one must have made at least 5 commits to Helix.
