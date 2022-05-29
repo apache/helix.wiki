@@ -2,7 +2,7 @@
  [Apache Helix Official Page](https://helix.apache.org/)	
 
 ## Resources for Contributors
- [Pull Request Guidelines](https://github.com/apache/helix/wiki/Pull-Request-Guidelines)	
+ [Pull Request Checklist](https://github.com/apache/helix/wiki/Pull-Request-Checklist)	
 
  [Pull Request Testing](https://github.com/apache/helix/wiki/Pull-Request-Testing)
 
