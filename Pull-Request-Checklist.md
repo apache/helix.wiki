@@ -19,6 +19,16 @@ Before you submit a pull request from your forked repo make sure that it meets t
 - [ ] Add an [Apache License header](http://www.apache.org/legal/src-headers.html) to all new files
 - [ ] If the pull request adds functionality, please [add a new helix wiki page](https://github.com/apache/helix/wiki/_new) that details the motivation for and use of the new feature.
 
+## After Creating PR
+- [ ] address reviewer comments and feedback.
+- [ ] Leave a final github comment on the PR stating: 
+
+```
+This PR is ready to be merged 
+```
+- [ ] `git commit --allow-empty -m "<Your PR Title>"` to create one final commit message that github will use when it squashes your branch to create one squashed commit to be merged into master.
+
+See also the helix [PR Merge Steps](https://github.com/apache/helix/wiki/Pull-Request-Merge-Steps) 
 
 #### Tip
 
