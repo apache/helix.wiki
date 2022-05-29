@@ -1,4 +1,3 @@
-# Pull Request Testing
 If new functionality is being added, the pull request should include tests, either as unit tests, integration tests, or both.
 
 Before you submit a pull request from your forked repo, you are expected to make sure all tests pass (not just newly added ones).  To do this, run the "mvn test" command from the root of the project and include the result in the pull request.
