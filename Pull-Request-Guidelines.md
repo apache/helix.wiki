@@ -1,5 +1,5 @@
 # Pull Request Checklist
-Before you submit a pull request from your forked repo, check that it meets these guidelines:
+Before you submit a pull request from your forked repo make sure that it meets these guidelines:
 
 - [ ] [Find an existing helix issue](https://github.com/apache/helix/issues) or [create a new helix issue](https://github.com/apache/helix/issues/new/choose). 
 - [ ] Mention the issue in the PR description.  Every pull request should have an associated issue. 
