@@ -21,7 +21,7 @@ Before you submit a pull request from your forked repo make sure that it meets t
 
 ## After Creating PR
 - [ ] address reviewer comments and feedback.
-- [ ] Leave a final Github comment ([example](https://github.com/apache/helix/pull/2083#issuecomment-1143915362)) on the PR stating: 
+- [ ] Leave a final Github comment ([example](https://github.com/apache/helix/pull/2083#issuecomment-1143915362)) on the PR in this format: 
 
 ```markdown
 This PR is ready to be merged, approved by @reviewer        
