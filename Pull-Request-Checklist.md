@@ -21,7 +21,7 @@ Before you submit a pull request from your forked repo make sure that it meets t
 
 ## After Creating PR
 - [ ] address reviewer comments and feedback.
-- [ ] Leave a final Github comment on the PR stating: 
+- [ ] Leave a final Github comment ([example](https://github.com/apache/helix/pull/2083#issuecomment-1143915362)) on the PR stating: 
 
 ```markdown
 This PR is ready to be merged, approved by @reviewer        
@@ -29,6 +29,7 @@ Final commit message:
 ## <Final Commit Subject> #<IssueNumber>
 <Final Commit Body>
 ```
+
 - [ ] `git commit --allow-empty -m "<Your PR Title>"` to create one final commit message that Github will use when it squashes your branch to create one squashed commit to be merged into master.
 
 See also the helix [📝 PR Merge Steps](https://github.com/apache/helix/wiki/Pull-Request-Merge-Steps) 
