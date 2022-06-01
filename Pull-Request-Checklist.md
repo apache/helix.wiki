@@ -23,8 +23,11 @@ Before you submit a pull request from your forked repo make sure that it meets t
 - [ ] address reviewer comments and feedback.
 - [ ] Leave a final Github comment on the PR stating: 
 
-```
-This PR is ready to be merged 
+```markdown
+This PR is ready to be merged, approved by @reviewer        
+Final commit message:
+## <Final Commit Subject> #<IssueNumber>
+<Final Commit Body>
 ```
 - [ ] `git commit --allow-empty -m "<Your PR Title>"` to create one final commit message that Github will use when it squashes your branch to create one squashed commit to be merged into master.
 
