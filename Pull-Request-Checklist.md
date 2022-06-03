@@ -26,7 +26,7 @@ Before you submit a pull request from your forked repo make sure that it meets t
 ```markdown
 This PR is ready to be merged, approved by @reviewer        
 Final commit message:
-## <Final Commit Subject> #<IssueNumber>
+## <Final Commit Subject> (#<IssueNumber>)
 <Final Commit Body>
 ```
 
