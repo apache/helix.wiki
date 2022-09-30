@@ -22,11 +22,11 @@ This document will focus on the state transitions below the dotted line after T0
 
 Controller side change:
 
-Controller gets CurrentState ZNode change callbacks and start a pipeline. Right now when requested state in not empty, controller sends a state transition message instructing participant to update ZNode. Controller will get another callback for the actual CurrentState change and send message for the next step state transition. Removing requested state will remove one round of pipeline invocation on controller side. When the CurrentState is updated to next state, pipeline is triggered and run with all existing logic. No controller side change is needed.
+Controller gets CurrentState ZNode change callbacks and start a pipeline. Originally when requested state in not empty, controller sends a state transition message instructing participant to update ZNode. Controller will get another callback for the actual CurrentState change and send message for the next step state transition. Removing requested state will remove one round of pipeline invocation on controller side. When the CurrentState is updated to next state, pipeline is triggered and run with all existing logic. No controller side change is needed.
 
 Participant side change:
 
-The benefit of having requested state in current design is to have one central controller initiating all CurrentState update and one thread requesting ZK write for one partition. Right now Task's CurrentState update requests are sent be participant StateTransitionHandler.postHandlingMessage() and they are all instructed by controller's message. 
+The benefit of having requested state in current design is to have one central controller initiating all CurrentState update and one thread requesting ZK write for one partition. Originally Task's CurrentState update requests are sent be participant StateTransitionHandler.postHandlingMessage() and they are all instructed by controller's message. 
 
 When there are two thread doing ZK write requests or two threads scheduling ZK request by sending messages, they need to coordinate to prevent overwrite. We need to design carefully when handling cases like task finishes (w/o error) and wants to request state change while there is pending or on going state transition. 
 
