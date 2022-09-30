@@ -35,9 +35,9 @@
 
 #### Task Framework
  [IdealState Dependency Removal Progression](https://github.com/apache/helix/wiki/Task-Framework-IdealState-Dependency-Removal-Progression)
- [Remove requested state in Task Framework] (https://github.com/apache/helix/wiki/Remove-requested-state-in-Task-Framework)
+ [Remove requested state in Task Framework](https://github.com/apache/helix/wiki/Remove-requested-state-in-Task-Framework)
 
 #### Performance Improvement Works
- [Helix CallbackHandler performance improvement] (https://github.com/apache/helix/wiki/Helix-CallbackHandler-performance-improvement)
+ [Helix CallbackHandler performance improvement](https://github.com/apache/helix/wiki/Helix-CallbackHandler-performance-improvement)
 
 ### Document Ready for Review
