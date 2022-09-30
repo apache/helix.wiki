@@ -87,5 +87,5 @@ User's won't find any changes on Helix controller behavior. He or she may notice
 We already see some Task Framework clusters have intensive ZK write requests results in increased pending requests queue size. We expect to see Zookeeper IO, especially write IO load decrease after the change is deployed to participants in Task Framework clusters. This change could relief the current ZK IO stress and make the Helix service more scalable.
 
 ## Related PR
-* https://github.com/apache/helix/pull/1681
-* https://github.com/apache/helix/pull/1723
+* Remove lock in HelixStateTransitionHandler https://github.com/apache/helix/pull/1681
+* Remove task requested state https://github.com/apache/helix/pull/1723
