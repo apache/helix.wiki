@@ -42,11 +42,11 @@ The following picture is the 99pct pipeline process time for some Helix managed 
 
 
 # Related PR
-Replace org.codehaus.jackson with FasterXML.jackson : https://github.com/apache/helix/pull/1293
-Make batch mode enabled as default 
-Remove duplicate subscribe in CallBackHandler : https://github.com/apache/helix/pull/1504 
-Lock contention on HelixManager object: https://github.com/apache/helix/pull/1540
-Lock contention on CallbackHandler object : https://github.com/apache/helix/pull/1589
-Eliminate redundant job context writes : https://github.com/apache/helix/pull/1611
-Eliminate redundant workflow context writes : https://github.com/apache/helix/pull/1600
-Use thread pool for batched call back handling events: https://github.com/apache/helix/pull/1645
+### Replace org.codehaus.jackson with FasterXML.jackson : https://github.com/apache/helix/pull/1293
+### Make batch mode enabled as default 
+### Remove duplicate subscribe in CallBackHandler : https://github.com/apache/helix/pull/1504 
+### Lock contention on HelixManager object: https://github.com/apache/helix/pull/1540
+### Lock contention on CallbackHandler object : https://github.com/apache/helix/pull/1589
+### Eliminate redundant job context writes : https://github.com/apache/helix/pull/1611
+### Eliminate redundant workflow context writes : https://github.com/apache/helix/pull/1600
+### Use thread pool for batched call back handling events: https://github.com/apache/helix/pull/1645
