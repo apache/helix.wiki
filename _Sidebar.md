@@ -26,6 +26,8 @@
 
  [Concurrency and Parallelism for BucketDataAccessor](https://github.com/apache/helix/wiki/Concurrency-and-Parallelism-for-BucketDataAccessor)
 
+ [WAGED Rebalance Pipeline Redesign](https://github.com/apache/helix/wiki/WAGED-Rebalance-Pipeline-Redesign)
+
 #### Virtual Topology Group
 [Virtual Topology Group Design](https://github.com/apache/helix/wiki/Virtual-Topology-Group-for-Cloud-Environment)
 #### Zookeeper Client
