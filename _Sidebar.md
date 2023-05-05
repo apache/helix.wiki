@@ -28,6 +28,8 @@
 
  [WAGED Rebalance Pipeline Redesign](https://github.com/apache/helix/wiki/WAGED-Rebalance-Pipeline-Redesign)
 
+ [WAGED rebalancer Hard Constraint Scope Expansion](https://github.com/apache/helix/wiki/WAGED-rebalancer-Hard-Constraint-Scope-Expansion)
+
 #### Virtual Topology Group
 [Virtual Topology Group Design](https://github.com/apache/helix/wiki/Virtual-Topology-Group-for-Cloud-Environment)
 #### Zookeeper Client
