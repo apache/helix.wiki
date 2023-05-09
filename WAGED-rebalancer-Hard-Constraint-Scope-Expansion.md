@@ -8,7 +8,7 @@ This design focus on solving the problem where WAGED hard constraints are not be
 
 * **N to N+1**: in the middle of state transition, some instance may have more partitions than its defined capacity, which will eventually be reduced and satisfies
 * **Rebalance overwrites**: a special process to maintain the minimum number of active replicas while reducing overall partition movement. Some picked instance may "temporarily" be assigned a partition until a time threshold and a formal assignment is made
-The DISK overload is a critical issue for applications like Espresso. In cope with this issue, Espresso team has to over provision the cluster resource to get extra head room to avoid server crash. 
+The DISK overload is a critical issue for applications like databases. In practice, extra resources are usually provisioned to have extra head room to avoid server crash. 
 
 Above are the only two known scenarios for hard constraint violation, this design focus on enforcing hard constraints in these cases. It is not for optimizing any of the mentioned process itself. In fact, we are making effort to maintain backward compatibility as possible except for fixing the hard constraint issue.
 
