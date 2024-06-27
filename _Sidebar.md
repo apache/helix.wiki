@@ -13,7 +13,7 @@
  [Helix Code Style in IntelliJ](https://github.com/apache/helix/wiki/Helix-Code-Style-in-Intellij-IDE)
 
 ## Apache Helix 2.0
- [Apache Helix 2.0 Overview])(https://github.com/apache/helix/wiki/Apache-Helix-2.0-Overview)
+ [Apache Helix 2.0 Overview](https://github.com/apache/helix/wiki/Apache-Helix-2.0-Overview)
  [Project Tracking](https://github.com/orgs/apache/projects/365)
 
 ## Design Documents
