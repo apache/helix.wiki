@@ -7,7 +7,7 @@ Apache Helix has been stable for a long time, but there are several areas where 
 
 To achieve these goals, I have outlined the following projects:
 
-- Multi-language support: Develop a gateway service that accepts general state transition calls through gRPC.
+- **Multi-language support**: Develop a gateway service that accepts general state transition calls through gRPC.
 
 - API simplification: Minimize both client and Admin APIs to streamline the process.
 
